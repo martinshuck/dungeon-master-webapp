@@ -21,7 +21,12 @@ export const BuiltWithBadge: React.FC<BuiltWithBadgeProps> = ({ className }) => 
       type="button"
       aria-label="Built with Bricks"
     >
-      
+      <span className={styles.logo}>
+        <AIFoundryLogo />
+      </span>
+      <Caption1Strong className={styles.text}>
+        Built with Bricks
+      </Caption1Strong>      
     </button>
   );
 };
