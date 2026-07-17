@@ -19,17 +19,9 @@ export const BuiltWithBadge: React.FC<BuiltWithBadgeProps> = ({ className }) => 
       className={`${styles.badge} ${className || ''}`}
       onClick={handleClick}
       type="button"
-      aria-label="Built with Microsoft Foundry"
+      aria-label="Built with Bricks"
     >
-      <span className={styles.logo}>
-        <AIFoundryLogo />
-      </span>
-      <Caption1Strong className={styles.text}>
-        Build & deploy AI agents with
-      </Caption1Strong>
-      <Caption1Strong className={styles.brand}>
-        Microsoft Foundry
-      </Caption1Strong>
+      
     </button>
   );
 };
