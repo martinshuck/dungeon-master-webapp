@@ -5,35 +5,53 @@ import {
   type Theme,
 } from "@fluentui/react-components";
 
-// Azure-inspired brand colors with proper progression
-// Based on Azure official color palette for better brand consistency
 const brandColors: BrandVariants = {
-  10: "#010306",
-  20: "#071926",
-  30: "#002A41",
-  40: "#003653",
-  50: "#004365",
-  60: "#005078",
-  70: "#005E8B",
-  80: "#007BB4",
-  90: "#0098D4",  // Proper progression (sample had duplicate at 80)
-  100: "#008AC9",
-  110: "#0099DE",
-  120: "#00A8F4",
-  130: "#3FB6FF",
-  140: "#73C3FF",
-  150: "#98D0FF",
-  160: "#B8DEFF",
+  10: "#24100B",
+  20: "#3C1710",
+  30: "#571F15",
+  40: "#72281B",
+  50: "#8D3020",
+  60: "#A83925",
+  70: "#C3422A",
+  80: "#D94C30",
+  90: "#E85A37",
+  100: "#F06B43",
+  110: "#F47D59",
+  120: "#F79273",
+  130: "#F9A98F",
+  140: "#FBC1AE",
+  150: "#FCD8CC",
+  160: "#FDEBE5",
 };
 
 export const lightTheme: Theme = {
   ...createLightTheme(brandColors),
+  colorNeutralBackground1: "#FBF7EC",
+  colorNeutralBackground2: "#F4EBD7",
+  colorNeutralBackground3: "#E9D9B9",
+  colorNeutralBackground4: "#DCC9A3",
+  colorNeutralForeground1: "#30271C",
+  colorNeutralForeground2: "#594A36",
+  colorNeutralForeground3: "#78684F",
+  colorNeutralStroke1: "#CBB994",
+  colorNeutralStroke2: "#E1D4B8",
+  colorBrandForeground1: brandColors[60],
+  colorBrandForeground2: brandColors[70],
+  colorBrandForegroundLink: brandColors[60],
 };
 
 export const darkTheme: Theme = {
   ...createDarkTheme(brandColors),
-  // Enhanced dark mode foreground colors for better readability
-  colorBrandForeground1: brandColors[110],
-  colorBrandForeground2: brandColors[120],
+  colorNeutralBackground1: "#211A14",
+  colorNeutralBackground2: "#2D241B",
+  colorNeutralBackground3: "#3A2E22",
+  colorNeutralBackground4: "#493A2A",
+  colorNeutralForeground1: "#F6EBD5",
+  colorNeutralForeground2: "#D9C7A7",
+  colorNeutralForeground3: "#B8A17D",
+  colorNeutralStroke1: "#79664A",
+  colorNeutralStroke2: "#594A37",
+  colorBrandForeground1: brandColors[130],
+  colorBrandForeground2: brandColors[140],
   colorBrandForegroundLink: brandColors[140],
 };

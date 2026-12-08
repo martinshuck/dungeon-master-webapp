@@ -40,6 +40,7 @@ export const StarterMessages = ({
   return (
     <div className={styles.zeroprompt}>
       <div className={styles.content}>
+        <p className="dungeon-eyebrow">THE DUNGEON AWAITS</p>
         <AgentIcon
           alt={agentName ?? "Agent"}
           size="large"

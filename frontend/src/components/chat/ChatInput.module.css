@@ -12,16 +12,16 @@
 .inputWrapper {
   position: relative;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--colorNeutralBackground1);
   border: 1px solid var(--colorNeutralStroke1);
-  box-shadow: var(--shadow4);
+  box-shadow: 0 4px 14px rgba(64, 45, 20, 0.12);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inputWrapper:focus-within {
-  border-color: var(--colorBrandStroke1);
-  box-shadow: var(--shadow8);
+  border-color: var(--dungeon-gold);
+  box-shadow: 0 0 0 2px rgba(210, 154, 46, 0.22), 0 6px 18px rgba(64, 45, 20, 0.16);
 }
 
 .inputWrapper :global(.fui-ChatInput) {
@@ -29,7 +29,7 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .inputWrapper :global(.fui-ChatInput) :global(textarea) {
