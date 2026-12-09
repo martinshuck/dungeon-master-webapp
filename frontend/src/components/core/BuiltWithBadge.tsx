@@ -9,9 +9,8 @@ interface BuiltWithBadgeProps {
 
 export const BuiltWithBadge: React.FC<BuiltWithBadgeProps> = ({ className }) => {
   const handleClick = () => {
-    // Link to Microsoft Foundry marketing page
     // In production, this could fetch user's Azure config and link to their specific project
-    window.open('https://azure.microsoft.com/en-us/products/ai-foundry', '_blank');
+    window.open('https://github.com/martinshuck', '_blank');
   };
 
   return (

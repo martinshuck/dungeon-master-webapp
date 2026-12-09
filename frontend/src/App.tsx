@@ -51,8 +51,8 @@ function App() {
         createdAt: Date.now() / 1000,
         name: 'Dungeon Master',
         description: 'Your guide to building a world of adventure, one brick at a time.',
-        model: 'gpt-4o-mini',
-        metadata: { logo: 'Avatar_Default.svg' }
+        model: 'gpt-6-luna',
+        metadata: {}
       });
       document.title = 'Dungeon Master';
     } finally {
