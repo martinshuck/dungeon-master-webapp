@@ -2,7 +2,7 @@ import { Suspense, memo, useMemo, useCallback } from 'react';
 import { Spinner, Tooltip, Text } from '@fluentui/react-components';
 import { CopilotMessage } from '@fluentui-copilot/react-copilot-chat';
 import { DocumentRegular, GlobeRegular, FolderRegular, OpenRegular, ArrowSyncRegular } from '@fluentui/react-icons';
-import { Markdown } from '../core/Markdown';
+import { DungeonChronicle } from './DungeonChronicle';
 import { AgentIcon } from '../core/AgentIcon';
 import { UsageInfo } from './UsageInfo';
 import { MessageActions } from './MessageActions';
@@ -230,8 +230,8 @@ function AssistantMessageComponent({
       ) : (
         <>
           <Suspense fallback={<Spinner size="small" />}>
-            <Markdown 
-              content={message.content} 
+            <DungeonChronicle
+              content={message.content}
               annotations={message.annotations}
               onCitationClick={handleCitationClick}
               onDownloadFile={onDownloadFile}

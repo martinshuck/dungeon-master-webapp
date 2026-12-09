@@ -6,16 +6,17 @@
   margin: 0 auto;
   flex-shrink: 0;
   position: relative;
+  box-sizing: border-box;
   z-index: 1;
 }
 
 .inputWrapper {
   position: relative;
   width: 100%;
-  border-radius: 12px;
-  background: var(--colorNeutralBackground1);
-  border: 1px solid var(--colorNeutralStroke1);
-  box-shadow: 0 4px 14px rgba(64, 45, 20, 0.12);
+  border-radius: 14px;
+  background: #fffefa;
+  border: 1px solid #e4d5ba;
+  box-shadow: 0 5px 16px rgba(64, 45, 20, 0.14);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 

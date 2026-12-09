@@ -16,13 +16,12 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding: 2rem 1.5rem;
-  background-color: var(--colorNeutralBackground1);
-  background-image: radial-gradient(
-    circle,
-    rgba(146, 105, 43, 0.12) 1.2px,
-    transparent 1.5px
-  );
-  background-size: 28px 28px;
+  background-color: #f1e9d8;
+  background-image:
+    linear-gradient(rgba(119, 92, 52, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(119, 92, 52, 0.035) 1px, transparent 1px),
+    radial-gradient(circle, rgba(146, 105, 43, 0.15) 1.3px, transparent 1.6px);
+  background-size: 24px 24px, 24px 24px, 28px 28px;
   position: relative;
   min-height: 0;
   width: 100%;
@@ -97,9 +96,9 @@
   position: relative;
   flex-shrink: 0;
   width: 100%;
-  background: var(--colorNeutralBackground1);
-  border-top: 2px solid rgba(210, 154, 46, 0.42);
-  box-shadow: 0 -8px 24px rgba(48, 39, 28, 0.06);
+  background: #fffdf7;
+  border-top: 2px solid rgba(210, 154, 46, 0.65);
+  box-shadow: 0 -8px 24px rgba(48, 39, 28, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
