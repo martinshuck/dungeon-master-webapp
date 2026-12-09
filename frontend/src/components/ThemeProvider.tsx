@@ -9,7 +9,9 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   return (
     <ThemeContext.Provider value={themeContext}>
       <FluentProvider theme={themeContext.themeStyles}>
-        {children}
+        <div data-theme={themeContext.currentTheme} className="theme-root">
+          {children}
+        </div>
       </FluentProvider>
     </ThemeContext.Provider>
   );

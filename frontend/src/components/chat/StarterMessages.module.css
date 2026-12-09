@@ -1,5 +1,5 @@
 .zeroprompt {
-  --stone: #30271f;
+  --stone: var(--colorNeutralForeground1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,7 +79,7 @@
 
 .promptList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(100%, 760px); padding: 0; margin: 0; list-style: none; }
 .promptList li { display: flex; min-width: 0; }
-.promptCard { display: grid; grid-template-columns: 34px minmax(0, 1fr) 14px; align-items: center; gap: 10px; width: 100%; min-height: 88px; padding: 14px; border: 1px solid #eadfc9; border-radius: 14px; background: #fffdf7; box-shadow: 0 6px 16px rgba(71, 48, 19, .07); cursor: pointer; text-align: left; font-family: inherit; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.promptCard { display: grid; grid-template-columns: 34px minmax(0, 1fr) 14px; align-items: center; gap: 10px; width: 100%; min-height: 88px; padding: 14px; border: 1px solid var(--colorNeutralStroke1); border-radius: 14px; background: var(--colorNeutralBackground1); box-shadow: 0 6px 16px rgba(0, 0, 0, .12); cursor: pointer; text-align: left; font-family: inherit; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .promptCard:hover { transform: translateY(-3px); border-color: #d4a244; box-shadow: 0 11px 24px rgba(71,48,19,.13); }
 .promptCard:focus-visible { outline: 3px solid #d29a2e; outline-offset: 3px; }
 .promptIcon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f8edcf; color: #8f6520; font-size: 16px; }

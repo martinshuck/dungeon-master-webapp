@@ -3,8 +3,22 @@
   --dungeon-gold: #d29a2e;
 }
 
-html {
-  background: #211a14;
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+.theme-root {
+  width: 100%;
+  height: 100vh;
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  color-scheme: light;
+}
+
+.theme-root[data-theme="Dark"] {
+  color-scheme: dark;
 }
 
 body {
