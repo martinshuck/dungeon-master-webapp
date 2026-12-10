@@ -23,6 +23,8 @@ interface MarkdownProps {
   onCitationClick?: (index: number, annotation?: IAnnotation) => void;
   /** Callback to download a file by ID (for sandbox: links) */
   onDownloadFile?: (fileId: string, fileName: string, containerId?: string) => void;
+  /** Callback for generated quest option links */
+  onQuestOptionClick?: (quest: string) => void;
 }
 
 interface CodeBlockProps
@@ -110,7 +112,7 @@ const CodeBlock = memo<CodeBlockProps>(
 CodeBlock.displayName = 'CodeBlock';
 
 // Default link component (no download capability)
-const Link: Components['a'] = ({ href, children }) => {
+const Link: NonNullable<Components['a']> = ({ href, children }) => {
   if (!href || href.startsWith('sandbox:')) {
     return <span className={styles.link}>{children}</span>;
   }
@@ -150,7 +152,7 @@ function createDownloadableComponents(
     }
   }
 
-  const DownloadLink: Components['a'] = ({ href, children }) => {
+  const DownloadLink: NonNullable<Components['a']> = ({ href, children }) => {
     if (!href || href.startsWith('sandbox:')) {
       const match = href ? findAnnotationByFilename(href, annotationMap) : undefined;
       if (match?.fileId && onDownloadFile) {
@@ -261,11 +263,13 @@ function ContentWithCitations({
   annotations,
   onCitationClick,
   onDownloadFile,
+  onQuestOptionClick,
 }: { 
   content: string; 
   annotations?: IAnnotation[];
   onCitationClick?: (index: number, annotation?: IAnnotation) => void;
   onDownloadFile?: (fileId: string, fileName: string, containerId?: string) => void;
+  onQuestOptionClick?: (quest: string) => void;
 }) {
   const parsed = useMemo(
     () => parseContentWithCitations(content, annotations),
@@ -274,12 +278,35 @@ function ContentWithCitations({
 
   // Build components with download support for sandbox: URLs
   const components = useMemo(() => {
-    if (onDownloadFile && annotations?.length) {
-      const downloadable = createDownloadableComponents(annotations, onDownloadFile);
-      return { ...baseComponents, ...downloadable };
-    }
-    return baseComponents;
-  }, [annotations, onDownloadFile]);
+    const downloadable = onDownloadFile && annotations?.length
+      ? createDownloadableComponents(annotations, onDownloadFile)
+      : undefined;
+    if (!onQuestOptionClick) return { ...baseComponents, ...downloadable };
+
+    const QuestOptionLink: NonNullable<Components['a']> = ({ href, children }) => {
+      if (!href?.startsWith('#quest-option-')) {
+        const DownloadLink = downloadable?.a;
+        if (DownloadLink) return <DownloadLink href={href}>{children}</DownloadLink>;
+        return <Link href={href}>{children}</Link>;
+      }
+
+      const quest = decodeURIComponent(href.slice('#quest-option-'.length));
+      return (
+        <a
+          href={href}
+          className={styles.link}
+          onClick={(event) => {
+            event.preventDefault();
+            onQuestOptionClick(quest);
+          }}
+        >
+          {children}
+        </a>
+      );
+    };
+
+    return { ...baseComponents, ...downloadable, a: QuestOptionLink };
+  }, [annotations, onDownloadFile, onQuestOptionClick]);
 
   // If no citations, render plain markdown
   if (parsed.citations.length === 0) {
@@ -348,7 +375,7 @@ function ContentWithCitations({
   );
 }
 
-export function Markdown({ content, annotations, onCitationClick, onDownloadFile }: MarkdownProps) {
+export function Markdown({ content, annotations, onCitationClick, onDownloadFile, onQuestOptionClick }: MarkdownProps) {
   return (
     <div className={styles.markdown}>
       <ContentWithCitations 
@@ -356,6 +383,7 @@ export function Markdown({ content, annotations, onCitationClick, onDownloadFile
         annotations={annotations}
         onCitationClick={onCitationClick}
         onDownloadFile={onDownloadFile}
+        onQuestOptionClick={onQuestOptionClick}
       />
     </div>
   );

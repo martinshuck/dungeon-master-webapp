@@ -52,6 +52,7 @@ interface ChatInputProps {
   isEditing?: boolean;
   onCancelEdit?: () => void;
   recoveredInput?: string;
+  inputPrefill?: { text: string; requestId: number } | null;
   recoveredAttachments?: import('../../types/chat').IFileAttachment[];
   onRecoveredInputConsumed?: () => void;
   pendingMessages?: Array<{ text: string; files?: File[] }>;
@@ -82,6 +83,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isEditing = false,
   onCancelEdit,
   recoveredInput,
+  inputPrefill,
   recoveredAttachments,
   onRecoveredInputConsumed,
   pendingMessages = [],
@@ -160,6 +162,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return () => clearTimeout(timer);
     }
   }, [recoveredInput, recoveredAttachments, onRecoveredInputConsumed]);
+
+  useEffect(() => {
+    if (!inputPrefill) return;
+    setInputText(inputPrefill.text);
+    controlRef.current?.setInputText(inputPrefill.text);
+    focusInput(inputContainerRef);
+  }, [inputPrefill]);
 
   // Clear input when edit is cancelled
   const prevEditingRef = useRef(isEditing);

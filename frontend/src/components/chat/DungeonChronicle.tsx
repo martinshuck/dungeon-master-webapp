@@ -42,11 +42,45 @@ interface DungeonChronicleProps {
   annotations?: IAnnotation[];
   onCitationClick?: (index: number, annotation?: IAnnotation) => void;
   onDownloadFile?: (fileId: string, fileName: string, containerId?: string) => void;
+  onQuestOptionClick?: (quest: string) => void;
 }
 
-export function DungeonChronicle({ content, annotations, onCitationClick, onDownloadFile }: DungeonChronicleProps) {
+function linkQuestOptions(content: string): string {
+  return content.replace(/^([\t ]*)((?:\d+\.|[-+*])[\t ]+)(.+?)[\t ]*$/gm, (line, indent: string, marker: string, entry: string) => {
+    const labeledTitle = entry.match(/^(?:\*\*Title:\*\*|Title:)[\t ]*(.+)$/i);
+    const boldTitle = entry.match(/^\*\*(.+?)\*\*$/);
+    const title = (labeledTitle?.[1] ?? boldTitle?.[1])?.trim();
+    if (!title) return line;
+
+    const label = labeledTitle ? `**Title:** ${title}` : `**${title}**`;
+    return `${indent}${marker}[${label}](#quest-option-${encodeURIComponent(title)})`;
+  });
+}
+
+function linkQuestSection(content: string): string {
+  const heading = /^([\t ]*#{1,6}[\t ]+E\.[\t ]+Quests Generated[\t ]*)$/im.exec(content);
+  if (!heading || heading.index === undefined) return content;
+
+  const bodyStart = heading.index + heading[0].length;
+  const nextHeading = /^[\t ]*#{1,6}[\t ]+.+$/gm;
+  nextHeading.lastIndex = bodyStart;
+  const bodyEnd = nextHeading.exec(content)?.index ?? content.length;
+  return `${content.slice(0, bodyStart)}${linkQuestOptions(content.slice(bodyStart, bodyEnd))}${content.slice(bodyEnd)}`;
+}
+
+export function DungeonChronicle({ content, annotations, onCitationClick, onDownloadFile, onQuestOptionClick }: DungeonChronicleProps) {
   const chronicle = parseChronicle(content);
-  if (!chronicle) return <Markdown content={content} annotations={annotations} onCitationClick={onCitationClick} onDownloadFile={onDownloadFile} />;
+  if (!chronicle) {
+    return (
+      <Markdown
+        content={linkQuestSection(content)}
+        annotations={annotations}
+        onCitationClick={onCitationClick}
+        onDownloadFile={onDownloadFile}
+        onQuestOptionClick={onQuestOptionClick}
+      />
+    );
+  }
 
   const storySections = chronicle.sections.filter(section =>
     ['World Interpretation', 'Lore Expansion'].includes(section.heading),
@@ -99,7 +133,15 @@ export function DungeonChronicle({ content, annotations, onCitationClick, onDown
                 {isEmpty ? (
                   <p className={styles.emptyNote}>{emptySectionCopy[section.heading] ?? 'Nothing recorded just yet.'}</p>
                 ) : (
-                  <div className={styles.prose}><Markdown content={section.body} annotations={annotations} onCitationClick={onCitationClick} onDownloadFile={onDownloadFile} /></div>
+                  <div className={styles.prose}>
+                    <Markdown
+                      content={section.heading === 'Quests Generated' ? linkQuestOptions(section.body) : section.body}
+                      annotations={annotations}
+                      onCitationClick={onCitationClick}
+                      onDownloadFile={onDownloadFile}
+                      onQuestOptionClick={section.heading === 'Quests Generated' ? onQuestOptionClick : undefined}
+                    />
+                  </div>
                 )}
               </section>
             );

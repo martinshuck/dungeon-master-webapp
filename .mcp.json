@@ -1,0 +1,22 @@
+{
+	"mcpServers": {
+		"microsoftdocs": {
+			"type": "http",
+			"url": "https://learn.microsoft.com/api/mcp",
+			"tools": [
+				"*"
+			]
+		},
+		"playwright": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest",
+				"--viewport-size=1024,768"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}

@@ -57,6 +57,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = (props) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [droppedFiles, setDroppedFiles] = useState<File[] | undefined>();
+  const [inputPrefill, setInputPrefill] = useState<{ text: string; requestId: number } | null>(null);
+  const inputPrefillId = useRef(0);
   const dragCounterRef = useRef(0);
   const observerRef = useRef<IntersectionObserver | null>(null);
   
@@ -116,6 +118,11 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = (props) => {
   const handleStarterPromptClick = (prompt: string) => {
     handleSendMessage(prompt);
   };
+
+  const handleQuestOptionClick = useCallback((quest: string) => {
+    inputPrefillId.current += 1;
+    setInputPrefill({ text: quest, requestId: inputPrefillId.current });
+  }, []);
 
   // Drag-drop handlers
   const handleDragEnter = useCallback((e: React.DragEvent) => {
@@ -257,6 +264,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = (props) => {
                     onRegenerate={onRegenerate}
                     onFeedback={onFeedback}
                     onDownloadFile={onDownloadFile}
+                    onQuestOptionClick={handleQuestOptionClick}
                   />
                 );
               })
@@ -313,6 +321,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = (props) => {
           recoveredInput={recoveredInput}
           recoveredAttachments={recoveredAttachments}
           onRecoveredInputConsumed={onRecoveredInputConsumed}
+          inputPrefill={inputPrefill}
           pendingMessages={pendingMessages}
           onDequeueMessage={onDequeueMessage}
           droppedFiles={droppedFiles}
