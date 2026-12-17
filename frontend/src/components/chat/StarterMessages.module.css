@@ -17,6 +17,7 @@
   align-items: center;
   gap: clamp(22px, 5vw, 58px);
   width: min(100%, 760px);
+  box-sizing: border-box;
   min-height: 258px;
   padding: 26px clamp(22px, 5vw, 50px);
   overflow: hidden;
@@ -89,16 +90,21 @@
 .promptArrow { align-self: start; color: #a29278; font-size: 14px; }
 
 @media (max-width: 700px) {
-  .zeroprompt { justify-content: flex-start; padding: 12px 0 24px; gap: 16px; }
-  .hero { grid-template-columns: 1fr; gap: 0; min-height: unset; padding: 20px 22px 15px; }
-  .worldArt { width: min(100%, 320px); height: 160px; margin: 0 auto; }
-  .castle { transform: scale(.8); transform-origin: bottom center; }
-  .moon { left: 35%; width: 42px; height: 42px; }
-  .brickBlue { top: 35px; }
+  .zeroprompt { justify-content: flex-start; padding: 8px 0 16px; gap: 12px; }
+  .hero { grid-template-columns: 1fr; gap: 0; min-height: unset; padding: 14px 16px 13px; border-radius: 18px; }
+  .heroBadge { max-width: 58px; }
+  .welcome { overflow-wrap: anywhere; }
+  .worldArt { width: min(100%, 280px); height: 144px; margin: 0 auto; }
+  .castle { bottom: 0; transform: scale(.68); transform-origin: bottom center; }
+  .moon { left: 35%; width: 36px; height: 36px; }
+  .brickBlue { top: 20px; }
   .content { align-items: center; text-align: center; }
-  .content :global(.dungeon-eyebrow) { margin-bottom: 6px; }
-  .caption { max-width: 430px; }
-  .heroBadge { right: 12px; top: 12px; bottom: auto; }
+  .content :global(.dungeon-eyebrow) { margin-bottom: 4px; font-size: 9px; }
+  .welcome { font-size: clamp(24px, 6vw, 32px); }
+  .tagline { margin-top: 7px; font-size: 14px; }
+  .caption { max-width: 430px; margin-top: 5px; font-size: 12px; line-height: 1.45; }
+  .agentLogo { width: 28px; height: 28px; margin-top: 8px; }
+  .heroBadge { right: 10px; top: 9px; bottom: auto; font-size: 7px; }
   .promptList { grid-template-columns: 1fr; gap: 8px; }
   .promptCard { min-height: 60px; padding: 10px 13px; }
   .promptList li:nth-child(n+4) { display: none; }
